@@ -1,6 +1,6 @@
 """Chart per-parameter L2 norms logged during training.
 
-Takes a run name, like ddp_train.py, and reads runs/RUN/model-norms.jsonl
+Takes a run name, like ddp_train.py, and reads runs/RUN/detailed-log.jsonl
 from next to this script.  The chart is written to the same run directory
 unless -o says otherwise.  The file holds records shaped like
 
@@ -10,13 +10,12 @@ and plots step on the X axis against each parameter's norm on a log Y axis,
 with every norm indexed so that its first logged value is 100.  NaN and
 infinite norms are drawn on a line above everything else.
 
-The file must be proper JSONL, one record per line.  A log written without
-newlines between the records needs a pass through fix_norms_jsonl.py first.
+The file must be proper JSONL, one record per line.
 
 Usage:
-    uv run plot_norms.py my-run
-    uv run plot_norms.py my-run -o norms.png --top 6
-    uv run plot_norms.py my-run --filter 'emb|out_head'
+    uv run plot_model_norms.py my-run
+    uv run plot_model_norms.py my-run -o norms.png --top 6
+    uv run plot_model_norms.py my-run --filter 'emb|out_head'
 """
 
 import json
@@ -49,7 +48,7 @@ REFERENCE_LINES = "#9c9c9c"
 
 BASE = 100.0
 
-NORMS_FILE = "model-norms.jsonl"
+NORMS_FILE = "detailed-log.jsonl"
 CHART_FILE = "model-norms.png"
 
 
