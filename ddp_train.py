@@ -157,7 +157,7 @@ def generate_training_charts(run_dir, clipping_max_norm):
     (
         learning_rates,
         min_train_points, max_train_points, avg_train_points,
-        max_grad_points, avg_grad_points, frac_clipped_points,
+        max_grad_points, avg_grad_points, _frac_clipped_points,
         min_moe_router_losses, max_moe_router_losses, avg_moe_router_losses,
         best_global_step
     ) = get_training_data(run_dir)

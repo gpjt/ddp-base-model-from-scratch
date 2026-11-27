@@ -21,3 +21,6 @@ dependencies = [
     "tqdm>=4.67.1",
     "transformers==4.57.3",
 ]
+
+[tool.ruff.lint]
+ignore = ["I001", "TRY002"]
