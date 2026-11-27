@@ -382,6 +382,7 @@ def train(
     checkpoint_interval,
     use_amp, gradient_accumulation_steps,
     moe_router_loss_scale,
+    log_model_norms=False,
     do_checkpoints=True,
     max_steps=None,
 ):
@@ -487,6 +488,16 @@ def train(
         current_learning_rate = optimizer.param_groups[0]["lr"]
         if scheduler is not None:
             scheduler.step()
+
+        if log_model_norms and rank == 0:
+            with torch.no_grad():
+                norms = {name: p.norm().item() for name, p in model.named_parameters()}
+                with open(run_dir / "model-norms.jsonl", "a") as f:
+                    json.dump(
+                        {"global_step": global_step, "norms": norms},
+                        f
+                    )
+                    f.write("\n")
 
         if rank == 0:
             elapsed_time = time.time() - start_time
@@ -601,7 +612,8 @@ def check_batch_size_works(
             checkpoint_interval=None,
             use_amp=use_amp, gradient_accumulation_steps=gradient_accumulation_steps,
             moe_router_loss_scale=0,
-            do_checkpoints=False, max_steps=3
+            do_checkpoints=False, max_steps=3,
+            log_model_norms=False,
         )
         if dist.get_rank() == 0:
             print(f"Batch size {batch_size} worked OK")
@@ -662,6 +674,7 @@ def load_datasets_and_train(
     train_conf, model_conf,
     checkpoint, learning_rate,
     use_amp, gradient_accumulation_steps,
+    log_model_norms,
 ):
     world_size = dist.get_world_size()
     train_ds = load_dataset(
@@ -718,6 +731,7 @@ def load_datasets_and_train(
         use_amp=use_amp, gradient_accumulation_steps=gradient_accumulation_steps,
         moe_router_loss_scale=moe_router_loss_scale,
         do_checkpoints=True,
+        log_model_norms=log_model_norms,
     )
 
 
@@ -810,6 +824,7 @@ def main(run, datasets_dir_path, checkpoint, find_max_microbatch_size):
             checkpoint,
             learning_rate,
             use_amp, gradient_accumulation_steps,
+            train_conf.get("log_model_norms", False)
         )
 
     dist.destroy_process_group()

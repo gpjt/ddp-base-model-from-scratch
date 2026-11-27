@@ -8,6 +8,8 @@ runs/*/grad-norm-chart.png
 runs/*/loss-chart.png
 runs/*/checkpoints/
 runs/*/routing-layer-*.png
+runs/*/model-norms.jsonl
+runs/*/model-norms.png
 instruction-data.json
 *-ift-test-results.json
 *-ift-test-results-annotated.json
