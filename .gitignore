@@ -9,7 +9,13 @@ runs/*/loss-chart.png
 runs/*/checkpoints/
 runs/*/routing-layer-*.png
 runs/*/model-norms.jsonl
+runs/*/detailed-log.jsonl
 runs/*/model-norms.png
+runs/*/model-norms-plain.png
+runs/*/scaler-scale.png
+runs/*/scaler-scale-plain.png
+runs/*/step-losses.png
+runs/*/step-losses-plain.png
 instruction-data.json
 *-ift-test-results.json
 *-ift-test-results-annotated.json
